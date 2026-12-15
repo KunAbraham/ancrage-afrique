@@ -15,9 +15,11 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  // The Cloudflare adapter server-renders pages by default. Content pages
-  // (About, Services, Farm) will later opt into static generation with
+  // Server-render pages by default on Cloudflare Workers (Astro's default is
+  // 'static', so it must be set explicitly). Content pages (About, Services,
+  // Farm) will later opt into static generation with
   // `export const prerender = true`.
+  output: 'server',
   adapter: cloudflare(),
 
   env: {
