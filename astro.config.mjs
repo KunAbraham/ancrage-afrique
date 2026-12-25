@@ -1,26 +1,42 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 
-import react from '@astrojs/react';
-
 import tailwindcss from '@tailwindcss/vite';
 
 import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [react()],
-
   vite: {
     plugins: [tailwindcss()]
   },
 
-  // Server-render pages by default on Cloudflare Workers (Astro's default is
-  // 'static', so it must be set explicitly). Content pages (About, Services,
-  // Farm) will later opt into static generation with
-  // `export const prerender = true`.
-  output: 'server',
+  // Dev-only page with every component variant. Not injected in builds.
+  integrations: [
+    {
+      name: 'dev-only-components',
+      hooks: {
+        'astro:config:setup': ({ command, injectRoute }) => {
+          if (command === 'dev') {
+            injectRoute({ pattern: '/dev/components', entrypoint: './src/dev/components.astro' });
+          }
+        },
+      },
+    },
+  ],
+
+  // Static pages by default (see ancrage-ds/AGENTS.md). The Cloudflare adapter
+  // stays so later on-demand routes can opt out with `export const prerender = false`.
+  output: 'static',
   adapter: cloudflare(),
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'fr', 'de'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
 
   env: {
     schema: {

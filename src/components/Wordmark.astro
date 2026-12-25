@@ -1,0 +1,33 @@
+---
+import mark from '../assets/brand/mark.svg';
+import { SITE } from '../data/site';
+
+interface Props {
+  onDark?: boolean;
+  class?: string;
+}
+
+const { onDark = false, class: className = '' } = Astro.props;
+---
+
+<a
+  href="/"
+  class:list={[
+    'inline-flex min-h-11 items-center gap-2 whitespace-nowrap',
+    onDark ? 'text-white' : 'text-forest',
+    className,
+  ]}
+>
+  {
+    onDark ? (
+      <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+        <img src={mark.src} alt="" width="40" height="42" class="h-10 w-auto" />
+      </span>
+    ) : (
+      <img src={mark.src} alt="" width="48" height="50" class="h-12 w-auto shrink-0" />
+    )
+  }
+  <span class="font-wordmark text-base font-semibold uppercase leading-tight sm:text-lg">
+    {SITE.name}
+  </span>
+</a>

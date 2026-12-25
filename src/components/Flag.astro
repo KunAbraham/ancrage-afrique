@@ -1,0 +1,53 @@
+---
+interface Props {
+  code: 'en' | 'fr' | 'de';
+  class?: string;
+}
+
+const { code, class: className = '' } = Astro.props;
+---
+
+{
+  code === 'en' && (
+    <svg
+      viewBox="0 0 32 20"
+      class:list={['h-4 w-6 shrink-0', className]}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="32" height="20" fill="#012169" />
+      <path d="M0 0 L32 20 M32 0 L0 20" stroke="#ffffff" stroke-width="4" />
+      <path d="M0 0 L32 20 M32 0 L0 20" stroke="#C8102E" stroke-width="2" />
+      <path d="M16 0 V20 M0 10 H32" stroke="#ffffff" stroke-width="6.5" />
+      <path d="M16 0 V20 M0 10 H32" stroke="#C8102E" stroke-width="4" />
+    </svg>
+  )
+}
+{
+  code === 'fr' && (
+    <svg
+      viewBox="0 0 32 20"
+      class:list={['h-4 w-6 shrink-0', className]}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="32" height="20" fill="#ffffff" />
+      <rect width="10.67" height="20" fill="#0055A4" />
+      <rect x="21.33" width="10.67" height="20" fill="#EF4135" />
+    </svg>
+  )
+}
+{
+  code === 'de' && (
+    <svg
+      viewBox="0 0 32 20"
+      class:list={['h-4 w-6 shrink-0', className]}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="32" height="20" fill="#000000" />
+      <rect y="6.67" width="32" height="6.67" fill="#DD0000" />
+      <rect y="13.33" width="32" height="6.67" fill="#FFCE00" />
+    </svg>
+  )
+}

@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import StepCard from './StepCard.astro';
+
+export interface StepItem {
+  title: string;
+  text?: string;
+  description?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imageLabel?: string;
+}
+
+interface Props {
+  steps: readonly StepItem[];
+}
+
+const { steps } = Astro.props;
+const hasMedia = steps.some((step) => Boolean(step.image || step.imageLabel));
+---
+
+<div class="relative">
+  <ol
+    class:list={[
+      'm-0 grid list-none gap-6 p-0',
+      !hasMedia && 'md:grid-cols-4 md:gap-0',
+      hasMedia && 'gap-12 lg:grid-cols-1 lg:gap-0',
+    ]}
+  >
+    {
+      steps.map((step, index) => (
+        <StepCard
+          title={step.title}
+          description={step.description ?? step.text}
+          image={step.image}
+          imageAlt={step.imageAlt}
+          imageLabel={step.imageLabel}
+          index={index}
+        />
+      ))
+    }
+  </ol>
+</div>

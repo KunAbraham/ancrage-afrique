@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  imageLabel?: string;
+  index: number;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt = '',
+  imageLabel,
+  index,
+} = Astro.props;
+
+const hasMedia = Boolean(image || imageLabel);
+---
+
+<li
+  class:list={[
+    'relative',
+    hasMedia &&
+      'group grid grid-cols-1 gap-6 lg:min-h-(--step-row-min-height) lg:grid-cols-[minmax(0,1fr)_var(--step-photo-width)] lg:gap-6 lg:border-t-2 lg:border-gold',
+  ]}
+  tabindex={hasMedia ? 0 : undefined}
+>
+  {hasMedia && (
+    <>
+      <span
+        class="absolute -top-1.5 left-0 hidden size-3 rounded-full bg-trunk lg:block"
+        aria-hidden="true"
+      />
+    </>
+  )}
+
+  {
+    hasMedia ? (
+      <>
+        <div class="relative z-10 pt-0 lg:py-5">
+          <h3 class="mb-2">
+            <span aria-hidden="true">{index + 1}. </span>
+            {title}
+          </h3>
+          {description && (
+            <p class="mb-0 text-muted">
+              {description}
+            </p>
+          )}
+        </div>
+        <div
+          class="aspect-(--step-photo-mobile-aspect) w-full overflow-hidden rounded-panel bg-mist opacity-100 lg:aspect-video lg:mt-0 lg:invisible lg:opacity-0 lg:transition-opacity lg:[transition-duration:var(--duration-step-hover)] lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus:visible lg:group-focus:opacity-100"
+        >
+          {image ? (
+            <Image
+              src={image}
+              alt={imageAlt}
+              widths={[480, 768, 1024, 1440, 1920]}
+              sizes="100vw"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="block size-full object-contain motion-reduce:transition-none"
+            />
+          ) : (
+            <div class="flex size-full items-center justify-center p-6 text-center text-sm text-muted">
+              {imageLabel}
+            </div>
+          )}
+        </div>
+      </>
+    ) : (
+      <>
+        <h3 class="mb-2">{title}</h3>
+        <div class="text-muted">
+          {description ? <p>{description}</p> : <slot />}
+        </div>
+      </>
+    )
+  }
+</li>

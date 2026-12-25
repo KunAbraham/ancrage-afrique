@@ -1,0 +1,142 @@
+---
+import { SITE, type SiteLanguage } from '../data/site';
+import Flag from './Flag.astro';
+
+interface Props {
+  variant?: 'list' | 'menu';
+  align?: 'start' | 'end';
+  onDark?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'list',
+  align = 'start',
+  onDark = false,
+  class: className = '',
+} = Astro.props;
+
+const current = SITE.languages.find((language) => language.available) ?? SITE.languages[0];
+const items: readonly SiteLanguage[] =
+  variant === 'menu' ? SITE.languages.filter((language) => language.code !== current.code) : SITE.languages;
+
+const srLabel = (language: SiteLanguage) =>
+  language.available ? language.label : `${language.label} (coming soon)`;
+---
+
+{
+  variant === 'menu' ? (
+    <details class:list={['group relative', className]} data-language-menu>
+      <summary
+        class:list={[
+          'inline-flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-button px-1',
+          onDark ? 'text-white focus-visible:outline-gold' : 'text-ink hover:text-palm',
+          '[&::-webkit-details-marker]:hidden',
+        ]}
+      >
+        <Flag code={current.code} />
+        <span class="sr-only">{srLabel(current)}</span>
+        <svg
+          viewBox="0 0 12 12"
+          class="h-3 w-3 shrink-0 transition-transform group-open:rotate-180"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M2 4 L6 8 L10 4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </summary>
+      <ul
+        class:list={[
+          'absolute top-full z-50 mt-2 flex items-center gap-2 rounded-button border border-line bg-white p-2 shadow-overlay',
+          align === 'end' ? 'right-0' : 'left-0',
+        ]}
+        aria-label="Languages"
+      >
+        {items.map((language) => (
+          <li>
+            {language.available ? (
+              <a
+                href={`/${language.code}/`}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-button"
+              >
+                <Flag code={language.code} />
+                <span class="sr-only">{srLabel(language)}</span>
+              </a>
+            ) : (
+              <span
+                aria-disabled="true"
+                class="inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-button opacity-40"
+              >
+                <Flag code={language.code} />
+                <span class="sr-only">{srLabel(language)}</span>
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <ul
+      class:list={['flex flex-wrap items-center gap-2', onDark ? 'text-white' : 'text-ink', className]}
+      aria-label="Languages"
+    >
+      {items.map((language) => (
+        <li lang={language.code} aria-current={language.available ? 'true' : undefined}>
+          {language.available ? (
+            <a
+              href={`/${language.code}/`}
+              class:list={[
+                'inline-flex h-11 w-11 items-center justify-center rounded-button',
+                onDark ? 'focus-visible:outline-gold' : '',
+              ]}
+            >
+              <Flag code={language.code} />
+              <span class="sr-only">{srLabel(language)}</span>
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              class="inline-flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-button opacity-40"
+            >
+              <Flag code={language.code} />
+              <span class="sr-only">{srLabel(language)}</span>
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<script>
+  const languageMenus = document.querySelectorAll<HTMLDetailsElement>('details[data-language-menu]');
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    languageMenus.forEach((menu) => {
+      if (menu.open && !menu.contains(target)) menu.open = false;
+    });
+  });
+
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'Escape') return;
+      const openMenus = [...languageMenus].filter((menu) => menu.open);
+      if (!openMenus.length) return;
+      openMenus.forEach((menu) => {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      });
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
+</script>

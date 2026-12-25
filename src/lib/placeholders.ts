@@ -12,4 +12,8 @@ export const PLACEHOLDERS = {
   legalNotice: '[[TODO: legal notice text]]',
   privacyPolicy: '[[TODO: privacy policy text]]',
   impressum: '[[TODO: impressum text]]',
+  stepCallPhoto: '[[TODO: photo of the first call]]',
+  stepDesignPhoto: '[[TODO: photo of the farm design]]',
+  stepVerificationPhoto: '[[TODO: photo of the verification on the ground]]',
+  stepFollowUpPhoto: '[[TODO: photo of the set-up and follow-up]]',
 } as const;

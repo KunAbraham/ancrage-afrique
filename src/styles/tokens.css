@@ -1,0 +1,69 @@
+/* Single source of truth. Never write a raw colour, size, radius or shadow elsewhere. */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #f2f4ef;      /* alternate section ground */
+  --color-line: #cbd6cc;      /* decorative rules */
+  --color-control: #6f8073;   /* input borders */
+  --color-ink: #1b251f;
+  --color-muted: #4d5a51;
+  --color-forest: #14452b;    /* footer, dark bands, primary button */
+  --color-pine: #1b5938;      /* primary button hover */
+  --color-canopy: #0e331f;    /* primary button pressed */
+  --color-forest-top: #225037; /* primary button gradient top, 6% lighter */
+  --color-pine-top: #286243;  /* primary hover gradient top, 6% lighter */
+  --color-palm: #1c6b43;      /* links */
+  --color-sage: #d6ddd2;      /* soft borders */
+  --color-sage-border: #c8d1c4; /* secondary button border */
+  --color-sage-tint: #e7ece4; /* subtle tinted surface */
+  --color-sage-hover: #e9efe6; /* secondary hover */
+  --color-sage-pressed: #dce5d8; /* secondary pressed */
+  --color-disabled-fill: #e3e7e0;
+  --color-disabled-fill-secondary: #ebeee8;
+  --color-disabled-border: #d8dfd4;
+  --color-disabled-text: #8a9488;
+  --color-trunk: #2c2418;     /* headings */
+  --color-gold: #c9a24b;      /* rules, or text on forest; never text on light */
+  --color-gold-ink: #76560f;  /* gold text on light */
+  --color-error: #a12b1f;
+
+  --font-display: 'Alegreya', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-wordmark: 'Cinzel Wordmark', Georgia, serif;
+
+  --text-sm: 0.875rem;                                    --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;                                 --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;                                     --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);  --text-xl--line-height: 1.3;
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);    --text-2xl--line-height: 1.15;
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);       --text-3xl--line-height: 1.05;
+
+  --spacing: 0.25rem;         /* use steps 1 2 3 4 6 8 12 16 24 */
+  --spacing-section: clamp(3rem, 2rem + 4vw, 6rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container-page: 75rem;
+  --container-prose: 42rem;
+  --breakpoint-nav: 75rem;    /* desktop header from 1200px */
+
+  --step-photo-width: 16.5rem;
+  --step-row-min-height: 8.5rem;
+  --step-photo-mobile-aspect: 3 / 2;
+  --duration-step-hover: 300ms;
+
+  --radius-*: initial;
+  --radius-field: 2px;
+  --radius-button: 9999px;
+  --radius-panel: 12px;       /* form panel and webinar block only */
+
+  --shadow-*: initial;
+  --shadow-overlay: 0 16px 32px -12px rgb(16 59 39 / 0.28); /* menus only; cards are flat */
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(15 60 35 / 0.25), 0 6px 14px rgb(15 60 35 / 0.18);
+  --shadow-button-hover: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 4px 8px rgb(15 60 35 / 0.22), 0 10px 22px rgb(15 60 35 / 0.16);
+  --shadow-button-pressed: inset 0 2px 4px rgb(0 0 0 / 0.18), 0 1px 2px rgb(15 60 35 / 0.2);
+  --shadow-button-secondary: 0 1px 2px rgb(15 60 35 / 0.1);
+  --shadow-button-secondary-hover: 0 3px 8px rgb(15 60 35 / 0.12), 0 1px 2px rgb(15 60 35 / 0.08);
+  --shadow-button-secondary-pressed: inset 0 2px 4px rgb(15 60 35 / 0.12);
+  --shadow-button-on-dark: 0 2px 6px rgb(0 0 0 / 0.2);
+  --shadow-button-on-dark-hover: 0 4px 10px rgb(0 0 0 / 0.25);
+  --shadow-button-on-dark-pressed: inset 0 2px 4px rgb(0 0 0 / 0.25);
+}

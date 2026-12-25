@@ -1,0 +1,111 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary';
+  onDark?: boolean;
+  size?: 'md' | 'sm';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  onDark = false,
+  size = 'md',
+  href,
+  type = 'button',
+  disabled = false,
+  class: className = '',
+} = Astro.props;
+
+const base =
+  'button-root inline-flex items-center justify-center whitespace-nowrap rounded-button border font-semibold leading-none no-underline tracking-[0.01em] transition-[transform,box-shadow,background-color,border-color] duration-200 ease-out focus-visible:outline-2 focus-visible:outline-offset-[3px] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100';
+
+const sizes = {
+  md: 'min-h-[44px] px-7 py-3 text-[15px]',
+  sm: 'min-h-[38px] px-5 py-2 text-sm',
+};
+
+const primary = {
+  base: 'bg-gradient-to-b from-forest-top to-forest text-white border-forest shadow-button focus-visible:outline-forest',
+  hover: 'hover:from-pine-top hover:to-pine hover:-translate-y-px hover:shadow-button-hover',
+  pressed: 'active:from-canopy active:to-canopy active:translate-y-0 active:scale-[0.98] active:shadow-button-pressed',
+  disabled:
+    'disabled:bg-none disabled:bg-disabled-fill disabled:text-disabled-text disabled:border-sage disabled:shadow-none disabled:transform-none disabled:cursor-not-allowed',
+};
+
+const secondary = {
+  base: 'bg-white text-forest border-[1.5px] border-sage-border shadow-button-secondary focus-visible:outline-forest',
+  hover: 'hover:bg-sage-hover hover:border-forest hover:-translate-y-px hover:shadow-button-secondary-hover',
+  pressed: 'active:bg-sage-pressed active:scale-[0.98] active:shadow-button-secondary-pressed',
+  disabled:
+    'disabled:bg-disabled-fill-secondary disabled:text-disabled-text disabled:border-disabled-border disabled:shadow-none disabled:transform-none disabled:cursor-not-allowed',
+};
+
+const primaryOnDark = {
+  base: 'bg-gradient-to-b from-white to-mist text-forest border-white shadow-button-on-dark focus-visible:outline-white',
+  hover: 'hover:from-white hover:to-white hover:-translate-y-px hover:shadow-button-on-dark-hover',
+  pressed: 'active:bg-mist active:scale-[0.98] active:shadow-button-on-dark-pressed',
+  disabled:
+    'disabled:bg-white/20 disabled:text-white/60 disabled:border-white/40 disabled:shadow-none disabled:transform-none disabled:cursor-not-allowed',
+};
+
+const secondaryOnDark = {
+  base: 'bg-transparent text-white border-[1.5px] border-white shadow-none focus-visible:outline-white',
+  hover: 'hover:bg-white/10 hover:-translate-y-px hover:shadow-button-on-dark-hover',
+  pressed: 'active:bg-white/20 active:scale-[0.98] active:shadow-button-on-dark-pressed',
+  disabled:
+    'disabled:bg-white/10 disabled:text-white/60 disabled:border-white/30 disabled:shadow-none disabled:transform-none disabled:cursor-not-allowed',
+};
+
+const v =
+  onDark
+    ? variant === 'primary'
+      ? primaryOnDark
+      : secondaryOnDark
+    : variant === 'primary'
+      ? primary
+      : secondary;
+
+const renderAsLink = Boolean(href) && !disabled;
+
+const classes = [
+  base,
+  sizes[size],
+  v.base,
+  disabled ? v.disabled : [v.hover, v.pressed, 'cursor-pointer'],
+  className,
+];
+---
+
+{
+  renderAsLink ? (
+    <a href={href} class:list={classes}>
+      <slot />
+    </a>
+  ) : href ? (
+    <a
+      href={href}
+      aria-disabled="true"
+      tabindex="-1"
+      class:list={classes}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button type={type} disabled={disabled} class:list={classes}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  @media (forced-colors: active) {
+    .button-root {
+      border: 2px solid ButtonText;
+      box-shadow: none;
+      background-image: none;
+    }
+  }
+</style>

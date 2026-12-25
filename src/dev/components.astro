@@ -1,0 +1,257 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Section from "../components/Section.astro";
+import Wordmark from "../components/Wordmark.astro";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import Button from "../components/Button.astro";
+import StepList from "../components/StepList.astro";
+import FormField from "../components/FormField.astro";
+import { PLACEHOLDERS } from "../lib/placeholders";
+
+const stepsWithPhotos = [
+  {
+    title: "A free 20-minute call",
+    description:
+      "We talk, confidentially and without obligation, about your dream, your situation and your budget.",
+    imageLabel: PLACEHOLDERS.stepCallPhoto,
+  },
+  {
+    title: "Farm design",
+    description:
+      "Our experts prepare a plan made for you: location, what to produce, the investment needed and the income you can expect.",
+    imageLabel: PLACEHOLDERS.stepDesignPhoto,
+  },
+  {
+    title: "Verification",
+    description:
+      "We check land, partners and markets on the ground, and connect you with the right people.",
+    imageLabel: PLACEHOLDERS.stepVerificationPhoto,
+  },
+  {
+    title: "Set-up & follow-up",
+    description:
+      "Your farm or business is set up with our local partners, and we keep you informed every step of the way.",
+    imageLabel: PLACEHOLDERS.stepFollowUpPhoto,
+  },
+];
+
+const countryOptions = [
+  { label: "Germany", value: "germany" },
+  { label: "France", value: "france" },
+  { label: "Belgium", value: "belgium" },
+];
+
+const buildOptions = [
+  { label: "Vegetables and fruits", value: "vegetables-fruits" },
+  { label: "Fish farming and livestock", value: "fish-livestock" },
+  { label: "Spices", value: "spices" },
+];
+
+const dreamOptions = [
+  { label: "Retire back home", value: "retire" },
+  { label: "Invest from abroad", value: "invest" },
+  { label: "Both", value: "both" },
+];
+
+type ButtonKind =
+  | "primary"
+  | "secondary"
+  | "primaryOnDark"
+  | "secondaryOnDark";
+
+const stateConfig: Record<ButtonKind, { hover: string; pressed: string; focus: string }> = {
+  primary: {
+    hover: "bg-none! bg-pine! -translate-y-px shadow-button-hover!",
+    pressed: "bg-none! bg-canopy! scale-[0.98] shadow-button-pressed!",
+    focus: "outline-2 outline-offset-[3px] outline-forest",
+  },
+  secondary: {
+    hover: "bg-sage-hover! border-forest! -translate-y-px shadow-button-secondary-hover!",
+    pressed: "bg-sage-pressed! scale-[0.98] shadow-button-secondary-pressed!",
+    focus: "outline-2 outline-offset-[3px] outline-forest",
+  },
+  primaryOnDark: {
+    hover: "bg-none! bg-white! -translate-y-px shadow-button-on-dark-hover!",
+    pressed: "bg-mist! scale-[0.98] shadow-button-on-dark-pressed!",
+    focus: "outline-2 outline-offset-[3px] outline-white",
+  },
+  secondaryOnDark: {
+    hover: "bg-white/10! border-white! -translate-y-px shadow-button-on-dark-hover!",
+    pressed: "bg-white/20! scale-[0.98] shadow-button-on-dark-pressed!",
+    focus: "outline-2 outline-offset-[3px] outline-white",
+  },
+};
+
+const stateList = (kind: ButtonKind) => [
+  { label: "Default", cls: "", disabled: false },
+  { label: "Hover", cls: stateConfig[kind].hover, disabled: false },
+  { label: "Pressed", cls: stateConfig[kind].pressed, disabled: false },
+  { label: "Focus", cls: stateConfig[kind].focus, disabled: false },
+  { label: "Disabled", cls: "", disabled: true },
+];
+
+type ButtonGroup = {
+  title: string;
+  variant: "primary" | "secondary";
+  kind: ButtonKind;
+  onDark?: boolean;
+  label: string;
+  href: string;
+};
+
+type ButtonSection = {
+  heading: string;
+  tone: "white" | "mist" | "forest";
+  caption: string;
+  groups: ButtonGroup[];
+};
+
+const bookCta = { label: "Book a free 20-min call", href: "/book" };
+const servicesCta = { label: "Discover our services", href: "/services" };
+
+const groups: ButtonGroup[] = [
+  { title: "Primary", variant: "primary", kind: "primary", ...bookCta },
+  { title: "Secondary", variant: "secondary", kind: "secondary", ...servicesCta },
+];
+
+const groupsOnDark: ButtonGroup[] = [
+  { title: "Primary on dark", variant: "primary", kind: "primaryOnDark", onDark: true, ...bookCta } as ButtonGroup,
+  { title: "Secondary on dark", variant: "secondary", kind: "secondaryOnDark", onDark: true, ...servicesCta } as ButtonGroup,
+];
+
+const buttonSections: ButtonSection[] = [
+  { heading: "Buttons on white", tone: "white", caption: "text-muted", groups },
+  { heading: "Buttons on mist", tone: "mist", caption: "text-muted", groups },
+  { heading: "Buttons on forest", tone: "forest", caption: "text-white/70", groups: groupsOnDark },
+];
+---
+
+<Base
+  lang="en"
+  title="Components (dev)"
+  description="Development-only page with every component variant."
+>
+  <Header slot="header" />
+
+  <Section>
+    <h1>Component library</h1>
+    <p class="max-w-prose text-lg">
+      Development-only page. Every component variant appears here.
+    </p>
+  </Section>
+
+  <Section tone="mist">
+    <h2>Wordmark and language switcher</h2>
+    <Wordmark />
+    <div class="mt-4">
+      <LanguageSwitcher />
+    </div>
+  </Section>
+
+  {
+    buttonSections.map((section) => (
+      <Section tone={section.tone}>
+        <h2>{section.heading}</h2>
+        {section.groups.map((group, index) => (
+          <div class={index > 0 ? "mt-8" : undefined}>
+            <h3>{group.title}</h3>
+            <div class="flex flex-wrap items-start gap-4">
+              {stateList(group.kind).map((state) => (
+                <div>
+                  <Button
+                    href={state.disabled ? undefined : group.href}
+                    variant={group.variant}
+                    onDark={group.onDark}
+                    disabled={state.disabled}
+                    class={state.cls}
+                  >
+                    {group.label}
+                  </Button>
+                  <p class:list={["mb-0 mt-2 text-sm", section.caption]}>
+                    {state.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </Section>
+    ))
+  }
+
+  <Section>
+    <h2>Four steps, one lasting relationship.</h2>
+    <StepList steps={stepsWithPhotos} />
+  </Section>
+
+  <Section tone="mist">
+    <h2>Form fields</h2>
+    <div class="flex max-w-sm flex-col gap-6">
+      <FormField
+        type="text"
+        name="name"
+        label="Your name"
+        autocomplete="name"
+        required
+        hint="As it appears on your passport."
+      />
+      <FormField
+        type="email"
+        name="email"
+        label="E-mail"
+        autocomplete="email"
+        required
+        error="Enter a valid e-mail address."
+        value="not-an-email"
+      />
+      <FormField
+        type="tel"
+        name="phone"
+        label="Phone or WhatsApp"
+        autocomplete="tel"
+        optional
+      />
+      <FormField
+        type="select"
+        name="country"
+        label="Where do you live today?"
+        placeholder="Please choose"
+        options={countryOptions}
+        required
+      />
+      <FormField
+        type="textarea"
+        name="message"
+        label="Anything else you would like us to know?"
+        optional
+        hint="You can leave this empty."
+      />
+      <FormField
+        type="checkbox-group"
+        name="build"
+        label="What would you like to build?"
+        hint="Choose all that apply."
+        options={buildOptions}
+      />
+      <FormField
+        type="radio-group"
+        name="dream"
+        label="What is your dream?"
+        options={dreamOptions}
+        required
+      />
+    </div>
+  </Section>
+
+  <Section tone="forest">
+    <h2>Wordmark and language switcher on forest</h2>
+    <Wordmark onDark />
+    <div class="mt-4">
+      <LanguageSwitcher onDark />
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+</Base>

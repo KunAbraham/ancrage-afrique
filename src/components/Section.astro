@@ -1,0 +1,45 @@
+---
+interface Props {
+  tone?: 'white' | 'mist' | 'forest';
+  id?: string;
+  class?: string;
+  containerClass?: string;
+}
+
+const {
+  tone = 'white',
+  id,
+  class: className = '',
+  containerClass = '',
+} = Astro.props;
+
+const toneClasses = {
+  white: 'bg-white text-ink',
+  mist: 'bg-mist text-ink',
+  forest: 'bg-forest text-white',
+};
+---
+
+<section
+  id={id}
+  class:list={[
+    'px-gutter py-section',
+    toneClasses[tone],
+    tone === 'forest' && 'section-forest',
+    className,
+  ]}
+>
+  <div class:list={['mx-auto max-w-page', containerClass]}>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section-forest :global(:is(h1, h2, h3)) {
+    color: var(--color-white);
+  }
+
+  .section-forest :global(a) {
+    color: var(--color-gold);
+  }
+</style>

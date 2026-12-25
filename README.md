@@ -6,7 +6,7 @@ Stage 0 is scaffolding only: no pages, design or business logic yet.
 
 ## Stack
 
-- Astro (latest stable) with React islands
+- Astro (latest stable), static output
 - Tailwind CSS (via the Vite plugin)
 - Cloudflare Workers via `@astrojs/cloudflare` (adapter v15 uses
   `cloudflare.config.ts` and the `cf` CLI instead of Wrangler)
@@ -27,9 +27,9 @@ cp .env.example .env   # then fill in real values locally (never commit .env)
 npm run dev
 ```
 
-The Cloudflare adapter server-renders pages by default. Content pages
-(About, Services, Farm) will later opt into prerendering with
-`export const prerender = true`. Worker settings (name
+Output is static: Astro prerenders the pages at build time. The
+Cloudflare adapter stays for later on-demand routes, which opt in with
+`export const prerender = false`. Worker settings (name
 `ancrage-afrique`, compatibility date, `nodejs_compat`) live in
 `cloudflare.config.ts`.
 
@@ -38,7 +38,7 @@ The Cloudflare adapter server-renders pages by default. Content pages
 | Script                  | Purpose                                             |
 | ----------------------- | --------------------------------------------------- |
 | `npm run dev`           | Start the Astro dev server                          |
-| `npm run build`         | Run placeholder check (`prebuild`), then build      |
+| `npm run build`         | Run placeholder check (`prebuild`), build, then check built HTML (`postbuild`) |
 | `npm run preview`       | Preview the production build locally                |
 | `npm run astro check`   | Type-check the project                              |
 | `npm run check:placeholders` | Scan `src/` for `[[TODO: ...]]` placeholders   |
@@ -72,20 +72,25 @@ For local Cloudflare secrets, use `.dev.vars` (git-ignored), not `.env`.
 Every unfilled client item is a constant in `src/lib/placeholders.ts`
 (format `[[TODO: description]]`). `npm run check:placeholders` scans
 `src/` and warns about each one; `npm run build` runs it via `prebuild`.
-It only fails the build when `STRICT_PLACEHOLDERS=true` — set that only
-on the production build before launch, once real values replace the
-placeholders.
+The source scan cannot see a placeholder that comes from an imported
+constant, so `postbuild` also scans built HTML in `dist/` and
+`.cloudflare/output/` for `[[TODO: ...]]` values. Both checks only fail when
+`STRICT_PLACEHOLDERS=true` — set that only on the production build
+before launch, once real values replace the placeholders.
 
 ## Folder structure
 
 ```
 src/pages/          Routes (index placeholder only; api/ is empty)
 src/components/     UI components (later stages)
-src/layouts/        Shared layouts (later stages)
+src/layouts/        Shared layouts (Base.astro)
+src/data/           site.ts site facts
+src/assets/brand/   mark.svg wordmark mark
+src/styles/         global.css, fonts.css, tokens.css
 src/i18n/           en.json / fr.json / de.json (empty for now)
 src/lib/            supabase.ts clients, placeholders.ts constants
 public/logo/        Copied logo assets (later)
-scripts/            check-placeholders.mjs
+scripts/            check-placeholders.mjs, check-dist-placeholders.mjs
 supabase/migrations/ Database migrations (later)
 design-assets/      Source design assets (e.g. logo SVGs)
 ```

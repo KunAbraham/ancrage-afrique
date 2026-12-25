@@ -1,0 +1,73 @@
+---
+import { SITE } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Button from './Button.astro';
+import NavLinks from './NavLinks.astro';
+
+const desktopNav = SITE.nav.filter((item) => item.href !== '/');
+---
+
+<header class="relative h-20 border-b border-line bg-white">
+  <div
+    class="mx-auto grid h-full max-w-page grid-cols-[1fr_auto_1fr] items-center gap-4 px-gutter"
+  >
+    <div class="col-start-1 justify-self-start">
+      <Wordmark />
+    </div>
+
+    <nav class="col-start-2 hidden nav:block" aria-label="Main">
+      <NavLinks
+        items={desktopNav}
+        class="flex translate-y-[3px] items-center gap-8 text-sm"
+        linkClass="inline-flex min-h-11 items-center whitespace-nowrap text-ink underline-offset-4 hover:underline"
+      />
+    </nav>
+
+    <div class="col-start-3 flex items-center justify-self-end gap-4">
+      <div class="hidden items-center gap-4 nav:flex">
+        <Button href={SITE.cta.href} size="sm">
+          {SITE.cta.label}
+        </Button>
+        <LanguageSwitcher variant="menu" align="end" />
+      </div>
+
+      <details class="nav:hidden" data-mobile-menu>
+        <summary
+          class="inline-flex min-h-11 cursor-pointer list-none items-center rounded-button border-2 border-palm px-4 font-semibold text-palm [&::-webkit-details-marker]:hidden"
+        >
+          Menu
+        </summary>
+        <div
+          class="absolute inset-x-0 top-full z-50 border-b border-line bg-white px-gutter pb-6 pt-3 shadow-overlay"
+        >
+          <nav aria-label="Main mobile">
+            <NavLinks
+              class="flex flex-col"
+              linkClass="flex min-h-11 items-center border-b border-line text-ink"
+            />
+          </nav>
+          <div class="mt-4 flex flex-col items-start gap-4">
+            <Button href={SITE.cta.href} size="sm">
+              {SITE.cta.label}
+            </Button>
+            <LanguageSwitcher variant="menu" />
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menus = document.querySelectorAll<HTMLDetailsElement>('details[data-mobile-menu]');
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    menus.forEach((menu) => {
+      if (!menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  });
+</script>

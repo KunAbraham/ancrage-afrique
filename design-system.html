@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ancrage Afrique design system</title><style>
+@font-face{font-family:'Source Sans 3';src:url('./public/fonts/source-sans-3-normal.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Source Sans 3';src:url('./public/fonts/source-sans-3-italic.woff2') format('woff2');font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Alegreya';src:url('./public/fonts/alegreya.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Cinzel Wordmark';src:url('./public/fonts/cinzel-wordmark.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+/* Mirrors src/styles/tokens.css (single source of truth). Never write a raw colour, size, radius or shadow elsewhere. */
+:root {
+  --color-white: #ffffff;
+  --color-mist: #f2f4ef;      /* alternate section ground */
+  --color-line: #cbd6cc;      /* decorative rules */
+  --color-control: #6f8073;   /* input borders */
+  --color-ink: #1b251f;
+  --color-muted: #4d5a51;
+  --color-forest: #14452b;    /* footer, dark bands, primary button */
+  --color-pine: #1b5938;      /* primary button hover */
+  --color-canopy: #0e331f;    /* primary button pressed */
+  --color-forest-top: #225037; /* primary button gradient top, 6% lighter */
+  --color-pine-top: #286243;  /* primary hover gradient top, 6% lighter */
+  --color-palm: #1c6b43;      /* links */
+  --color-sage: #d6ddd2;      /* soft borders */
+  --color-sage-border: #c8d1c4; /* secondary button border */
+  --color-sage-tint: #e7ece4; /* subtle tinted surface */
+  --color-sage-hover: #e9efe6; /* secondary hover */
+  --color-sage-pressed: #dce5d8; /* secondary pressed */
+  --color-disabled-fill: #e3e7e0;
+  --color-disabled-fill-secondary: #ebeee8;
+  --color-disabled-border: #d8dfd4;
+  --color-disabled-text: #8a9488;
+  --color-trunk: #2c2418;     /* headings */
+  --color-gold: #c9a24b;      /* rules, or text on forest; never text on light */
+  --color-gold-ink: #76560f;  /* gold text on light */
+  --color-error: #a12b1f;
+
+  --font-display: 'Alegreya', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --font-wordmark: 'Cinzel Wordmark', Georgia, serif;
+
+  --text-sm: 0.875rem;                                    --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;                                 --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;                                     --text-lg--line-height: 1.5;
+  --text-xl: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);  --text-xl--line-height: 1.3;
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);    --text-2xl--line-height: 1.15;
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);       --text-3xl--line-height: 1.05;
+
+  --spacing: 0.25rem;         /* use steps 1 2 3 4 6 8 12 16 24 */
+  --spacing-section: clamp(3rem, 2rem + 4vw, 6rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --container-page: 75rem;
+  --container-prose: 42rem;
+
+  --radius-field: 2px;
+  --radius-button: 9999px;
+  --radius-panel: 12px;       /* form panel and webinar block only */
+
+  --shadow-overlay: 0 16px 32px -12px rgb(16 59 39 / 0.28); /* menus only; cards are flat */
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 2px 4px rgb(15 60 35 / 0.25), 0 6px 14px rgb(15 60 35 / 0.18);
+  --shadow-button-hover: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 4px 8px rgb(15 60 35 / 0.22), 0 10px 22px rgb(15 60 35 / 0.16);
+  --shadow-button-pressed: inset 0 2px 4px rgb(0 0 0 / 0.18), 0 1px 2px rgb(15 60 35 / 0.2);
+  --shadow-button-secondary: 0 1px 2px rgb(15 60 35 / 0.1);
+  --shadow-button-secondary-hover: 0 3px 8px rgb(15 60 35 / 0.12), 0 1px 2px rgb(15 60 35 / 0.08);
+  --shadow-button-secondary-pressed: inset 0 2px 4px rgb(15 60 35 / 0.12);
+}
+*{box-sizing:border-box}body{margin:0;font:var(--text-base)/1.6 var(--font-body);color:var(--color-ink)}
+section{padding:var(--spacing-section) var(--spacing-gutter)}section>*{max-width:var(--container-page);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);color:var(--color-trunk);margin-block:0 .75rem}
+h1{font-size:var(--text-3xl);line-height:1.05}h2{font-size:var(--text-2xl);line-height:1.15}h3{font-size:var(--text-xl)}
+.mist{background:var(--color-mist)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 28px;border:1px solid var(--color-forest);border-radius:var(--radius-button);font:600 15px/1 var(--font-body);letter-spacing:0.01em;white-space:nowrap;text-align:center;background:linear-gradient(to bottom,var(--color-forest-top),var(--color-forest));color:var(--color-white);box-shadow:var(--shadow-button);transition:transform .2s ease-out,box-shadow .2s ease-out,background-color .2s ease-out,border-color .2s ease-out;margin:0 .5rem .5rem 0;cursor:pointer}
+.btn:hover{background:linear-gradient(to bottom,var(--color-pine-top),var(--color-pine));transform:translateY(-1px);box-shadow:var(--shadow-button-hover)}
+.btn:active{background:var(--color-canopy);transform:scale(0.98);box-shadow:var(--shadow-button-pressed)}
+.btn:focus-visible{outline:2px solid var(--color-forest);outline-offset:3px}
+.alt{border:1.5px solid var(--color-sage-border);color:var(--color-forest);background-color:var(--color-white);box-shadow:var(--shadow-button-secondary)}
+.alt:hover{background-color:var(--color-sage-hover);border-color:var(--color-forest);transform:translateY(-1px);box-shadow:var(--shadow-button-secondary-hover)}
+.alt:active{background-color:var(--color-sage-pressed);transform:scale(0.98);box-shadow:var(--shadow-button-secondary-pressed)}
+@media (forced-colors:active){.btn{border:2px solid ButtonText;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+.btn:disabled,.alt:disabled{background-color:var(--color-disabled-fill);border-color:var(--color-sage);color:var(--color-disabled-text);box-shadow:none;cursor:not-allowed;transform:none}
+.alt:disabled{background-color:var(--color-disabled-fill-secondary);border-color:var(--color-disabled-border)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr));gap:1rem}.sw div{height:6rem;border:1px solid var(--color-line);display:flex;align-items:end;font-size:var(--text-sm)}.sw span{background:#fff;padding:0 .4rem}
+ol{display:grid;gap:1.5rem;padding:0;list-style:none;counter-reset:s}@media(min-width:768px){ol{grid-template-columns:repeat(4,1fr);gap:0}}
+li{counter-increment:s;border-top:2px solid var(--color-gold);padding:1rem 1.5rem 0 0;position:relative}li:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--color-trunk)}li h3:before{content:counter(s) ". "}
+input{display:block;width:100%;max-width:24rem;padding:.75rem;border:1px solid var(--color-control);border-radius:var(--radius-field);font:inherit;margin-top:.25rem}
+</style><body>
+<section><div><img src="./src/assets/brand/mark.svg" alt="" width="96"><h1>Come home to Africa, with strong roots.</h1><p style="font-size:var(--text-lg);max-width:42rem">Headings are Alegreya and body text is Source Sans 3. Headlines use one colour, with no label above them.</p><button class="btn">Book a free 20-min call</button><button class="btn alt">Discover our services</button></div></section>
+<section><div><h2>Buttons on mist</h2><p style="font-size:var(--text-sm);margin-bottom:1rem">Primary and secondary across states.</p>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem">
+<button class="btn">Book a free 20-min call</button>
+<button class="btn alt">Discover our services</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem">
+<button class="btn" style="background:linear-gradient(to bottom,var(--color-pine-top),var(--color-pine));transform:translateY(-1px);box-shadow:var(--shadow-button-hover)">Hover</button>
+<button class="btn alt" style="background-color:var(--color-sage-hover);border-color:var(--color-forest);transform:translateY(-1px);box-shadow:var(--shadow-button-secondary-hover)">Hover</button>
+<button class="btn" style="background:var(--color-canopy);transform:scale(0.98);box-shadow:var(--shadow-button-pressed)">Pressed</button>
+<button class="btn alt" style="background-color:var(--color-sage-pressed);transform:scale(0.98);box-shadow:var(--shadow-button-secondary-pressed)">Pressed</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem">
+<button class="btn" style="outline:2px solid var(--color-forest);outline-offset:3px">Focus</button>
+<button class="btn alt" style="outline:2px solid var(--color-forest);outline-offset:3px">Focus</button>
+<button class="btn" disabled>Disabled</button>
+<button class="btn alt" disabled>Disabled</button>
+</div>
+<h2 style="margin-top:2rem">Header preview</h2>
+<div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line)">
+<span style="font-family:var(--font-wordmark);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-trunk)">Ancrage Afrique</span>
+<span style="color:var(--color-ink)">About us</span>
+<span style="color:var(--color-ink)">Services</span>
+<span style="color:var(--color-ink)">Farm opportunities</span>
+<span style="color:var(--color-ink)">Webinars</span>
+<span style="color:var(--color-ink)">Contact</span>
+<button class="btn" style="min-height:38px;padding:0 18px;font-size:14px">Book a free 20-min call</button>
+<span style="color:var(--color-ink)">EN</span>
+</div></div></section>
+<section class="mist"><div><h2>Colour</h2><div class="sw">
+<div style="background:var(--color-white)"><span>white</span></div>
+<div style="background:var(--color-mist)"><span>mist</span></div>
+<div style="background:var(--color-line)"><span>line</span></div>
+<div style="background:var(--color-control)"><span>control</span></div>
+<div style="background:var(--color-ink)"><span>ink</span></div>
+<div style="background:var(--color-muted)"><span>muted</span></div>
+<div style="background:var(--color-forest)"><span>forest</span></div>
+<div style="background:var(--color-pine)"><span>pine</span></div>
+<div style="background:var(--color-canopy)"><span>canopy</span></div>
+<div style="background:var(--color-palm)"><span>palm</span></div>
+<div style="background:var(--color-sage-border)"><span>sage-border</span></div>
+<div style="background:var(--color-sage-hover)"><span>sage-hover</span></div>
+<div style="background:var(--color-trunk)"><span>trunk</span></div>
+<div style="background:var(--color-gold)"><span>gold</span></div>
+<div style="background:var(--color-gold-ink)"><span>gold-ink</span></div>
+<div style="background:var(--color-error)"><span>error</span></div>
+</div></div></section><section><div><h2>The root line marks real sequences</h2><ol>
+<li><h3>A free 20-minute call</h3></li>
+<li><h3>Farm design</h3></li>
+<li><h3>Verification</h3></li>
+<li><h3>Set-up and follow-up</h3></li>
+</ol></div></section><section class="mist"><div><h2>Form field</h2><label>Your name<input autocomplete="name"></label></div></section></body></html>

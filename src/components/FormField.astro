@@ -1,0 +1,173 @@
+---
+interface Option {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  type?:
+    | 'text'
+    | 'email'
+    | 'tel'
+    | 'select'
+    | 'textarea'
+    | 'checkbox-group'
+    | 'radio-group';
+  name: string;
+  label: string;
+  id?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  optional?: boolean;
+  options?: readonly Option[];
+  placeholder?: string;
+  autocomplete?: string;
+  value?: string;
+  rows?: number;
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  type = 'text',
+  name,
+  label,
+  id,
+  hint,
+  error,
+  required = false,
+  optional = false,
+  options = [],
+  placeholder,
+  autocomplete,
+  value = '',
+  rows = 5,
+  disabled = false,
+  class: className = '',
+} = Astro.props;
+
+const fieldId = id ?? name;
+const hintId = `${fieldId}-hint`;
+const errorId = `${fieldId}-error`;
+const describedBy =
+  [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(' ') || undefined;
+const isGroup = type === 'checkbox-group' || type === 'radio-group';
+const labelText = optional ? `${label} (optional)` : label;
+const inputType = type === 'email' || type === 'tel' ? type : 'text';
+const controlClass = [
+  'block w-full rounded-field border bg-white px-3 py-2.5 text-base text-ink',
+  error ? 'border-error' : 'border-control',
+];
+const optionId = (index: number) => `${fieldId}-${index}`;
+---
+
+<div class:list={['flex flex-col gap-1.5', className]}>
+  {
+    isGroup ? (
+      <fieldset
+        class="m-0 border-0 p-0"
+        aria-describedby={describedBy}
+        aria-invalid={error ? 'true' : undefined}
+      >
+        <legend class="mb-1 block p-0 font-semibold text-ink">{labelText}</legend>
+        {hint && (
+          <p id={hintId} class="m-0 text-sm text-muted">
+            {hint}
+          </p>
+        )}
+        {error && (
+          <p id={errorId} class="m-0 text-sm font-semibold text-error">
+            {error}
+          </p>
+        )}
+        <div class="mt-2 flex flex-col gap-1">
+          {options.map((option, index) => (
+            <label
+              for={optionId(index)}
+              class="flex min-h-11 cursor-pointer items-center gap-2.5"
+            >
+              <input
+                id={optionId(index)}
+                type={type === 'checkbox-group' ? 'checkbox' : 'radio'}
+                name={name}
+                value={option.value}
+                checked={value === option.value}
+                required={type === 'radio-group' && required}
+                disabled={disabled}
+                class="h-5 w-5 accent-palm"
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ) : (
+      <>
+        <label for={fieldId} class="font-semibold text-ink">
+          {labelText}
+        </label>
+        {hint && (
+          <p id={hintId} class="m-0 text-sm text-muted">
+            {hint}
+          </p>
+        )}
+        {error && (
+          <p id={errorId} class="m-0 text-sm font-semibold text-error">
+            {error}
+          </p>
+        )}
+        {type === 'select' ? (
+          <select
+            id={fieldId}
+            name={name}
+            required={required}
+            disabled={disabled}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy}
+            class:list={controlClass}
+          >
+            {placeholder && (
+              <option value="" disabled selected={!value}>
+                {placeholder}
+              </option>
+            )}
+            {options.map((option) => (
+              <option value={option.value} selected={value === option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        ) : type === 'textarea' ? (
+          <textarea
+            id={fieldId}
+            name={name}
+            rows={rows}
+            placeholder={placeholder}
+            required={required}
+            disabled={disabled}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy}
+            class:list={controlClass}
+          >
+            {value}
+          </textarea>
+        ) : (
+          <input
+            id={fieldId}
+            type={inputType}
+            name={name}
+            autocomplete={autocomplete}
+            placeholder={placeholder}
+            value={value}
+            required={required}
+            disabled={disabled}
+            aria-invalid={error ? 'true' : undefined}
+            aria-describedby={describedBy}
+            class:list={controlClass}
+          />
+        )}
+      </>
+    )
+  }
+</div>

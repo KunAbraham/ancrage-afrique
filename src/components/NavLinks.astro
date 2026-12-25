@@ -1,0 +1,27 @@
+---
+import { SITE, type SiteLink } from '../data/site';
+
+interface Props {
+  items?: readonly SiteLink[];
+  class?: string;
+  linkClass?: string;
+}
+
+const {
+  items = SITE.nav,
+  class: className = '',
+  linkClass = 'inline-flex min-h-11 items-center',
+} = Astro.props;
+---
+
+<ul class={className}>
+  {
+    items.map((item) => (
+      <li>
+        <a href={item.href} class={linkClass}>
+          {item.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>
